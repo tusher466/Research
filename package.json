@@ -1,0 +1,9 @@
+{
+  "name": "food-inflation-student-budgets-bd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Food Inflation Trends and Changes in Student Food Budgets in Bangladesh (DIU Project)",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

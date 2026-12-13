@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Empirical analysis of food inflation trends in Bangladesh (FY2018-19 to FY2025-26) and student food budget impacts in Dhaka (n = 120)." />
+  <title>Food Inflation &amp; Student Food Budgets in Bangladesh | DIU Project</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-badge">DIU • FIN/ACC</span>
+        <span>Food Inflation &amp; Student Budgets</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#questions">RQ &amp; RO</a>
+        <a href="#inflation">Inflation Data</a>
+        <a href="#students">Student Survey (n=120)</a>
+        <a href="#calculator">Budget Calculator</a>
+        <a href="#survey">Survey Form</a>
+        <a href="#pipeline">Python &amp; Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">Application of Python in Business • Dhaka, Bangladesh</p>
+        <h1>Food Inflation Trends and Changes in Student Food Budgets</h1>
+        <p class="hero-lead">
+          A clear empirical study examining how rising food prices in Bangladesh (FY2018-19 to FY2025-26 and Jan 2021–Dec 2025) affected monthly food costs, budget shares, and eating habits of <strong>120 undergraduate students</strong> in Dhaka.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Try Budget Calculator</a>
+          <a href="#inflation" class="btn btn-outline">Explore Inflation Charts</a>
+        </div>
+        <div class="authors-box">
+          <div><strong>Authors:</strong> H.M. Sadib, Saidul, Tisa</div>
+          <div><strong>Affiliation:</strong> Department of Accounting, Daffodil International University (DIU)</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card coral">
+          <div class="kpi-number">10.7%</div>
+          <div class="kpi-title">Peak Annual Food Inflation</div>
+          <div class="kpi-sub">FY2023-24 &amp; FY2024-25 (14.10% monthly peak in mid-2024)</div>
+        </div>
+        <div class="kpi-card navy">
+          <div class="kpi-number">+41.1%</div>
+          <div class="kpi-title">Student Meal Bill Growth</div>
+          <div class="kpi-sub">BDT 4,210 (2021) → BDT 5,940 (2025)</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-number">55.8%</div>
+          <div class="kpi-title">Mean Food Budget Share</div>
+          <div class="kpi-sub">Up from 44.3% (+11.5 percentage points)</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-number">r = 0.84</div>
+          <div class="kpi-title">Strong Correlation</div>
+          <div class="kpi-sub">Inflation vs. Student Cost (p &lt; 0.001)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction & Literature -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Introduction &amp; Theory</span>
+        <h2>Why Food Inflation Hits Students Hard</h2>
+        <p>Unlike salaried earners who may get pay raises, university students rely mostly on fixed family allowances.</p>
+      </div>
+
+      <div class="three-col">
+        <div class="card">
+          <h3>Rising Food Prices</h3>
+          <p>Supply chain disruptions, import costs, weaker Taka (BDT), and global price shocks pushed food inflation into double digits between 2023 and 2025, raising costs for rice, lentils, oil, eggs, and poultry.</p>
+        </div>
+        <div class="card">
+          <h3>Engel's Law in Action</h3>
+          <p>Engel's Law explains that as real purchasing power drops, a larger share of income goes to basic food. Even when inflation eased from 10.7% to 8.1% in FY2025-26, food prices stayed higher than earlier years.</p>
+        </div>
+        <div class="card">
+          <h3>Daily Meal Exposure</h3>
+          <p>Students in shared messes and university halls pay daily meal bills directly, leaving less money for books, transport, clothes, and savings when food prices climb.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Questions & Objectives -->
+  <section id="questions" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Research Framework</span>
+        <h2>Research Questions (RQ) &amp; Objectives (RO)</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Research Questions</h3>
+          <ul class="clean-list">
+            <li><strong>RQ1:</strong> How did annual and monthly food inflation evolve across FY2018-19 to FY2025-26 and 2021–2025, and when were the peaks and lows?</li>
+            <li><strong>RQ2:</strong> How did monthly student food spending (BDT) and food budget shares change between 2021 and 2025 across living arrangements?</li>
+            <li><strong>RQ3:</strong> What is the correlation between monthly national food inflation and student food expenditure?</li>
+            <li><strong>RQ4:</strong> How many students changed their diet, reduced outside dining, skipped meals, or cut non-food spending?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Research Objectives</h3>
+          <ul class="clean-list">
+            <li><strong>RO1:</strong> Summarize 8-year fiscal (N = 8) and 60-month calendar (n = 60) food inflation trends, peaks, and percentage-point shifts.</li>
+            <li><strong>RO2:</strong> Compare baseline vs. current food bills and food budget shares across Shared Mess/Flat, University Hall, and Family living (n = 120).</li>
+            <li><strong>RO3:</strong> Measure dietary substitutions and weekly meal frequency drops under sustained inflation.</li>
+            <li><strong>RO4:</strong> Provide a reproducible Python workflow (<code>pandas</code>, <code>NumPy</code>, <code>Matplotlib</code>) and anonymous survey form.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inflation Charts & Tables -->
+  <section id="inflation" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Macroeconomic Evidence</span>
+        <h2>National Food Inflation Trends in Bangladesh</h2>
+        <p>Switch between the 8-year fiscal series (FY2018-19 to FY2025-26) and the 2021–2025 student meal cost comparison.</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="fiscalTab">8-Year Fiscal Series (FY18-19 to FY25-26)</button>
+        <button class="tab-btn" data-tab="calendarTab">2021–2025 Student Cost vs. Inflation</button>
+      </div>
+
+      <div id="fiscalTab" class="tab-panel active">
+        <div class="two-col-chart">
+          <div class="card chart-card">
+            <canvas id="fiscalChart"></canvas>
+          </div>
+          <div class="card table-card">
+            <h3>Annual Average Food Inflation (N = 8)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fiscal Year</th>
+                    <th>Inflation</th>
+                    <th>Shift (pp)</th>
+                    <th>Phase</th>
+                  </tr>
+                </thead>
+                <tbody id="fiscalTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendarTab" class="tab-panel">
+        <div class="two-col-chart">
+          <div class="card chart-card">
+            <canvas id="calendarChart"></canvas>
+          </div>
+          <div class="card table-card">
+            <h3>Calendar Year Summary (2021–2025)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Mean YoY</th>
+                    <th>Peak Mo.</th>
+                    <th>Student Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="calendarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Survey & Coping -->
+  <section id="students" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Micro-Level Findings (n = 120)</span>
+        <h2>Student Food Budgets &amp; Behavioral Coping</h2>
+        <p>Filter by living arrangement to inspect spending growth (BDT) and food budget share shifts across Dhaka students.</p>
+      </div>
+
+      <div class="filter-bar">
+        <label for="housingFilter"><strong>Living Arrangement:</strong></label>
+        <select id="housingFilter">
+          <option value="ALL">All Groups (Comparison)</option>
+          <option value="Shared Mess / Flat">Shared Mess / Flat (n = 54)</option>
+          <option value="University Hall">University Hall (n = 42)</option>
+          <option value="Living with Family">Living with Family (n = 24)</option>
+        </select>
+      </div>
+
+      <div id="housingHighlight" class="highlight-strip"></div>
+
+      <div class="two-col-chart">
+        <div class="card chart-card">
+          <canvas id="housingChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <canvas id="copingChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3>Weekly Meal Frequency Reductions (Baseline → Current, n = 120)</h3>
+        <div class="three-col" style="margin-top: 1rem;">
+          <div class="mini-stat">
+            <div class="mini-val">-32.7%</div>
+            <div><strong>Meat or Fish Meals / Week</strong></div>
+            <div class="muted">Dropped from 5.5 to 3.7 meals/week</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">-46.4%</div>
+            <div><strong>Outside Restaurant / Cafe Meals</strong></div>
+            <div class="muted">Dropped from 5.6 to 3.0 meals/week</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">20.8%</div>
+            <div><strong>Skipped Breakfast or Lunch</strong></div>
+            <div class="muted">25 of 120 students skipped meals to cope</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Personal Budget Calculator -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Tool</span>
+        <h2>Personal Student Food Budget Calculator</h2>
+        <p>Enter your monthly allowance and food expenses to see your food budget share compared to Dhaka survey benchmarks.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card form-card">
+          <div class="form-group">
+            <label for="calcHousing">Living Arrangement</label>
+            <select id="calcHousing">
+              <option value="Shared Mess / Flat">Shared Mess / Flat (Avg Share: 55.1%)</option>
+              <option value="University Hall">University Hall (Avg Share: 54.4%)</option>
+              <option value="Living with Family">Living with Family (Avg Share: 39.4%)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcAllowance">Total Monthly Allowance (BDT)</label>
+            <input type="number" id="calcAllowance" value="10500" min="1000" step="500" />
+          </div>
+          <div class="form-group">
+            <label for="calcPrevSpend">Past Monthly Food Spending (BDT)</label>
+            <input type="number" id="calcPrevSpend" value="4200" min="500" step="100" />
+          </div>
+          <div class="form-group">
+            <label for="calcCurrSpend">Current Monthly Food Spending (BDT)</label>
+            <input type="number" id="calcCurrSpend" value="5900" min="500" step="100" />
+          </div>
+        </div>
+
+        <div class="card result-card" id="calcResultBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Anonymous Survey Form (Appendix A) -->
+  <section id="survey" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Appendix A Instrument</span>
+        <h2>Anonymous Student Food Budget Survey</h2>
+        <p>Test the 10-item survey instrument from our report. No names, student IDs, or phone numbers are collected.</p>
+      </div>
+
+      <div class="card">
+        <form id="surveyForm" class="survey-grid">
+          <div class="form-group">
+            <label for="s_level">A1. Study Level</label>
+            <select id="s_level">
+              <option>Undergraduate</option>
+              <option>Postgraduate</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s_housing">A2. Living Arrangement</label>
+            <select id="s_housing">
+              <option>Shared mess or flat</option>
+              <option>University hall</option>
+              <option>With family</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s_base_bud">A3. Baseline Monthly Food Budget (BDT)</label>
+            <input type="number" id="s_base_bud" value="4500" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="s_base_sp">A4. Baseline Actual Food Spending (BDT)</label>
+            <input type="number" id="s_base_sp" value="4200" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="s_curr_bud">A5. Current Monthly Food Budget (BDT)</label>
+            <input type="number" id="s_curr_bud" value="6000" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="s_curr_sp">A6. Current Actual Food Spending (BDT)</label>
+            <input type="number" id="s_curr_sp" value="5800" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="s_source">A7. Main Food Source</label>
+            <select id="s_source">
+              <option>Mixed</option>
+              <option>Home-cooked</option>
+              <option>Canteen</option>
+              <option>Restaurant</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s_reduced">A8. Reduced food quantity or quality?</label>
+            <select id="s_reduced">
+              <option>Yes</option>
+              <option>No</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s_habits">A9. Changed food habits due to prices?</label>
+            <select id="s_habits">
+              <option>Yes</option>
+              <option>No</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s_note">A10. Optional Non-Identifying Note</label>
+            <input type="text" id="s_note" placeholder="e.g., Replaced chicken with eggs and dal" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Anonymous Entry</button>
+            <button type="button" class="btn btn-dark" id="downloadCsvBtn">Download CSV</button>
+          </div>
+        </form>
+
+        <div id="surveyLogArea" style="margin-top: 1.5rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Python Pipeline, Limitations & Official Links -->
+  <section id="pipeline" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reproducibility &amp; Sources</span>
+        <h2>Python Pipeline, Limitations &amp; Official Site Links</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Data Cleaning &amp; Group-Wise Imputation (Python)</h3>
+          <p class="muted">7 missing cells (1.5%) in allowance/expenditure were imputed using the median grouped by living arrangement.</p>
+          <pre class="code-block"><code>import pandas as pd
+import numpy as np
+
+macro_df = pd.read_csv("food_inflation.csv")
+macro_df["change_pp"] = macro_df["food_inflation"].diff()
+
+survey = pd.read_csv("student_food_survey.csv")
+for col in ["previous_spend", "current_spend", "allowance"]:
+    survey[col] = survey[col].fillna(
+        survey.groupby("living_arrangement")[col].transform("median")
+    )
+
+survey["budget_share_pct"] = (survey["current_spend"] / survey["allowance"]) * 100
+print(survey.groupby("living_arrangement")[["current_spend", "budget_share_pct"]].mean())</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Key Limitations &amp; Official Site Links</h3>
+          <ul class="clean-list" style="margin-bottom: 1.2rem;">
+            <li><strong>Convenience Sample:</strong> 120 Dhaka undergraduates; results describe this sample rather than all national students.</li>
+            <li><strong>Recall &amp; Correlation:</strong> Baseline figures involve memory recall, and correlation (<em>r</em> = 0.84) does not isolate food inflation from rent or transport costs.</li>
+          </ul>
+          <h3>Official Data &amp; Reference Sites</h3>
+          <ul class="link-list">
+            <li><a href="https://bbs.gov.bd" target="_blank" rel="noopener">Bangladesh Bureau of Statistics (BBS) — CPI &amp; Inflation</a></li>
+            <li><a href="https://www.bb.org.bd" target="_blank" rel="noopener">Bangladesh Bank — Annual Report &amp; Economic Trends</a></li>
+            <li><a href="https://bdnrf.com/agriculture" target="_blank" rel="noopener">Nationalist Research Foundation (NRF) — Fiscal Inflation Data</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Food Inflation Trends &amp; Student Food Budgets in Bangladesh</strong> • H.M. Sadib, Saidul, Tisa</div>
+      <div>Department of Accounting • Daffodil International University, Dhaka</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
